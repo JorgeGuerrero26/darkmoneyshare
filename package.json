@@ -1,0 +1,35 @@
+{
+  "name": "@darkmoney/shared",
+  "version": "0.1.0",
+  "description": "Lógica de cálculo compartida del dashboard DarkMoney (web + móvil). Fuente de verdad del contrato de paridad.",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }, "require": { "types": "./dist/cjs/index.d.cts", "default": "./dist/cjs/index.js" } },
+    "./currency": { "import": { "types": "./dist/currency.d.ts", "default": "./dist/currency.js" }, "require": { "types": "./dist/cjs/currency.d.cts", "default": "./dist/cjs/currency.js" } },
+    "./movement-amounts": { "import": { "types": "./dist/movement-amounts.d.ts", "default": "./dist/movement-amounts.js" }, "require": { "types": "./dist/cjs/movement-amounts.d.cts", "default": "./dist/cjs/movement-amounts.js" } },
+    "./aggregations": { "import": { "types": "./dist/aggregations.d.ts", "default": "./dist/aggregations.js" }, "require": { "types": "./dist/cjs/aggregations.d.cts", "default": "./dist/cjs/aggregations.js" } },
+    "./future-flow": { "import": { "types": "./dist/future-flow.d.ts", "default": "./dist/future-flow.js" }, "require": { "types": "./dist/cjs/future-flow.d.cts", "default": "./dist/cjs/future-flow.js" } },
+    "./month-projection": { "import": { "types": "./dist/month-projection.d.ts", "default": "./dist/month-projection.js" }, "require": { "types": "./dist/cjs/month-projection.d.cts", "default": "./dist/cjs/month-projection.js" } },
+    "./net-worth": { "import": { "types": "./dist/net-worth.d.ts", "default": "./dist/net-worth.js" }, "require": { "types": "./dist/cjs/net-worth.d.cts", "default": "./dist/cjs/net-worth.js" } },
+    "./readiness": { "import": { "types": "./dist/readiness.d.ts", "default": "./dist/readiness.js" }, "require": { "types": "./dist/cjs/readiness.d.cts", "default": "./dist/cjs/readiness.js" } },
+    "./review-inbox": { "import": { "types": "./dist/review-inbox.d.ts", "default": "./dist/review-inbox.js" }, "require": { "types": "./dist/cjs/review-inbox.d.cts", "default": "./dist/cjs/review-inbox.js" } },
+    "./dates": { "import": { "types": "./dist/dates.d.ts", "default": "./dist/dates.js" }, "require": { "types": "./dist/cjs/dates.d.cts", "default": "./dist/cjs/dates.js" } },
+    "./date-utils": { "import": { "types": "./dist/date-utils.d.ts", "default": "./dist/date-utils.js" }, "require": { "types": "./dist/cjs/date-utils.d.cts", "default": "./dist/cjs/date-utils.js" } },
+    "./movement-features": { "import": { "types": "./dist/movement-features.d.ts", "default": "./dist/movement-features.js" }, "require": { "types": "./dist/cjs/movement-features.d.cts", "default": "./dist/cjs/movement-features.js" } },
+    "./duplicate-detection": { "import": { "types": "./dist/duplicate-detection.d.ts", "default": "./dist/duplicate-detection.js" }, "require": { "types": "./dist/cjs/duplicate-detection.d.cts", "default": "./dist/cjs/duplicate-detection.js" } },
+    "./health": { "import": { "types": "./dist/health.d.ts", "default": "./dist/health.js" }, "require": { "types": "./dist/cjs/health.d.cts", "default": "./dist/cjs/health.js" } },
+    "./types": { "import": { "types": "./dist/types.d.ts", "default": "./dist/types.js" }, "require": { "types": "./dist/cjs/types.d.cts", "default": "./dist/cjs/types.js" } },
+    "./exchange-map": { "import": { "types": "./dist/exchange-map.d.ts", "default": "./dist/exchange-map.js" }, "require": { "types": "./dist/cjs/exchange-map.d.cts", "default": "./dist/cjs/exchange-map.js" } }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/finalize-cjs.mjs",
+    "test:parity": "tsc -p tsconfig.tests.json && node .tmp/tests/parity-smoke.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  },
+  "license": "UNLICENSED"
+}
